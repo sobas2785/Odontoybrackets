@@ -64,7 +64,11 @@ async function ingresar() {
           {{ cargando ? 'Ingresando...' : 'Ingresar' }}
         </button>
       </form>
-
+      
+      <p class="pie-acceso">
+        <RouterLink to="/recuperar-contrasena">¿Olvidaste tu contraseña?</RouterLink>
+      </p>
+      
       <p class="pie-acceso">
         ¿Todavía no usás Odontoybrackets?
         <RouterLink to="/registro">Registrá tu consultorio</RouterLink>

@@ -23,6 +23,9 @@ function limpiarSesion() {
 supabase.auth.onAuthStateChange((evento) => {
   if (evento === 'SIGNED_OUT') limpiarSesion()
   if (evento !== 'TOKEN_REFRESHED') sesion.cargada = false
+  if (evento === 'PASSWORD_RECOVERY' && window.location.pathname !== '/restablecer-contrasena') {
+    window.location.assign('/restablecer-contrasena')
+    }
 })
 
 export async function cargarSesion(forzar = false) {
@@ -97,3 +100,14 @@ export async function cambiarContrasena(contrasenaActual, contrasenaNueva) {
 export function tieneRol(...roles) {
   return roles.includes(sesion.perfil?.rol)
 }
+export async function pedirRecuperacion(correo) {
+  const { error } = await supabase.auth.resetPasswordForEmail(correo, {
+    redirectTo: `${window.location.origin}/restablecer-contrasena`,
+  })
+  if (error) throw traducirError(error)
+}
+
+export async function restablecerContrasena(contrasenaNueva) {
+  const { error } = await supabase.auth.updateUser({ password: contrasenaNueva })
+  if (error) throw traducirError(error)
+    }

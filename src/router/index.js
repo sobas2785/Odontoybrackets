@@ -11,6 +11,9 @@ import PacientesView from '@/views/PacientesView.vue'
 import PacienteView from '@/views/PacienteView.vue'
 import ServiciosView from '@/views/ServiciosView.vue'
 import ConsultorioView from '@/views/ConsultorioView.vue'
+import RecuperarContrasenaView from '@/views/RecuperarContrasenaView.vue'
+import RestablecerContrasenaView from '@/views/RestablecerContrasenaView.vue'
+
 
 const privada = { requiereAutenticacion: true }
 
@@ -23,6 +26,8 @@ const router = createRouter({
     // Públicas (si ya hay sesión, mandan a la agenda)
     { path: '/login', name: 'login', component: LoginView, meta: { soloInvitados: true } },
     { path: '/registro', name: 'registro', component: RegistroView, meta: { soloInvitados: true } },
+    { path: '/recuperar-contrasena', name: 'recuperar-contrasena', component: RecuperarContrasenaView, meta: { soloInvitados: true } },
+    { path: '/restablecer-contrasena', name: 'restablecer-contrasena', component: RestablecerContrasenaView },
 
     // Privadas
     { path: '/agenda', name: 'agenda', component: AgendaView, meta: privada },

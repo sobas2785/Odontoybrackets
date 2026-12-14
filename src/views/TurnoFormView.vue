@@ -17,6 +17,7 @@ import {
   puedeGestionarTurno,
 } from '@/services/turnos'
 import { formatearHora, hoyISO } from '@/utils/fechas'
+import { pacienteTieneTurnoAbierto } from '@/services/reglaTurnos' 
 
 const route = useRoute()
 const router = useRouter()
@@ -220,6 +221,11 @@ async function guardar() {
       await actualizarTurno(turnoId, datos)
       await router.push({ path: `/turnos/${turnoId}`, state: { turnoGuardado: 'editado' } })
     } else {
+            if (await pacienteTieneTurnoAbierto(paciente.value.id)) {
+        errorMensaje.value =
+          'Este paciente ya tiene un turno pendiente o confirmado. Hasta que lo marquen como atendido no puede sacar otro.'
+        return
+            }
       await crearTurno(datos)
       await router.push({
         path: '/agenda',
